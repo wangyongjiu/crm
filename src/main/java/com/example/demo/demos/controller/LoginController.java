@@ -1,5 +1,7 @@
 package com.example.demo.demos.controller;
 
+import com.example.demo.demos.common.AppResult;
+import com.example.demo.demos.common.AppResultBuilder;
 import com.example.demo.demos.entity.User;
 import com.example.demo.demos.service.LoginService;
 import com.example.demo.demos.vo.UserVo;
@@ -21,8 +23,8 @@ public class LoginController {
 
 
     @PostMapping("/login")
-    public User login(@RequestBody @Validated UserVo userVo) {
+    public AppResult login(@RequestBody @Validated UserVo userVo) {
 //        System.out.println(userVo);
-        return loginService.login(userVo);
+        return AppResultBuilder.success(loginService.login(userVo));
     }
 }
