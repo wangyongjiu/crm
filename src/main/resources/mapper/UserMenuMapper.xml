@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.demos.mapper.UserMenuMapper">
+
+    <insert id="batchInsert" useGeneratedKeys="true" keyProperty="id">
+        insert into base_user_menu (user_id, menu_id) values
+        <foreach collection="userMenus" item="u" separator=",">
+            (#{u.userId}, #{u.menuId})
+        </foreach>
+    </insert>
+
+
+    <delete id="deleteByUserId" parameterType="String">
+        delete
+        from base_user_menu
+        where user_id = #{userId}
+    </delete>
+
+    <select id="selectById" resultType="com.example.demo.demos.entity.UserMenu">
+        select id, user_id, menu_id
+        from base_user_menu
+        where user_id = #{userId}
+    </select>
+
+
+    <delete id="deleteById" parameterType="String">
+        delete
+        from base_user_menu
+        where id = #{id}
+    </delete>
+
+</mapper>
+

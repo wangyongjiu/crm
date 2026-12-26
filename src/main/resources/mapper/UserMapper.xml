@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace 必须对应 Mapper 接口的全限定类名 -->
+<mapper namespace="com.example.demo.demos.mapper.UserMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.demo.demos.entity.User">
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+    </resultMap>
+
+    <select id="selectByUserName" resultMap="BaseResultMap">
+        select id, username, password
+        from user
+        where username = #{username}
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        select id, username, password
+        from user
+        where id = #{id}
+    </select>
+
+    <select id="selectByCondition" resultMap="BaseResultMap">
+        select id, username, password
+        from `user`
+        <where>
+            <if test="username != null and username != ''">
+                and username = #{username}
+            </if>
+            <if test="password != null and password != ''">
+                and password = #{password}
+            </if>
+        </where>
+    </select>
+
+    <insert id="batchInsert" useGeneratedKeys="true" keyProperty="id">
+        insert into user (username, password) values
+        <foreach collection="users" item="u" separator=",">
+            (#{u.username}, #{u.password})
+        </foreach>
+    </insert>
+
+    <update id="updateSelective">
+        update user
+        <set>
+            <if test="username != null">username = #{username},</if>
+            <if test="password != null">password = #{password},</if>
+        </set>
+        where id = #{id}
+    </update>
+</mapper>

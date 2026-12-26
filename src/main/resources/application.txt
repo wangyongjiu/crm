@@ -1,0 +1,15 @@
+#file: noinspection SpringBootApplicationYaml
+# 应用服务 WEB 访问端口
+
+server:
+  port: 8080
+  datasource:
+    url: jdbc:mysql://localhost:3306/hl?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  mybatis:
+    mapper-locations: classpath*:mapper/*.xml
+    configuration:
+      map-underscore-to-camel-case: true
