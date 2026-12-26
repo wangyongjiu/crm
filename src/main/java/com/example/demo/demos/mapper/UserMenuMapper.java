@@ -15,7 +15,7 @@ public interface UserMenuMapper {
      *
      * @param userMenus
      */
-    void batchInsert(@Param("userMenus") List<UserMenu> userMenus);
+    int batchInsert(@Param("userMenus") List<UserMenu> userMenus);
 
     /**
      * 删除

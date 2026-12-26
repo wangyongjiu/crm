@@ -1,11 +1,13 @@
 package com.example.demo.demos.service;
 
 import com.example.demo.demos.bo.UserBo;
+import com.example.demo.demos.bo.UserMenuBo;
 import com.example.demo.demos.entity.User;
 import com.example.demo.demos.entity.UserMenu;
 import com.example.demo.demos.mapper.UserMapper;
 import com.example.demo.demos.mapper.UserMenuMapper;
 import com.example.demo.demos.utils.PojoHelper;
+import com.example.demo.demos.vo.UserMenuVo;
 import com.example.demo.demos.vo.UserVo;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -25,6 +27,7 @@ public class UserService {
 
     /**
      * 通过userId 查询中间表 列表数据
+     *
      * @param userId
      * @return
      */
@@ -44,28 +47,29 @@ public class UserService {
     /**
      * 批量插入 中间表数据 绑定菜单到用户
      *
-     * @param userVo
+     * @param userMenuVo
      */
-    public void batchMiddleInsert(UserVo userVo) {
-//        System.out.println(userVo);
+    public Boolean batchMiddleInsert(UserMenuVo userMenuVo) {
+//        System.out.println(userMenuVo);
+        Boolean isSuccess = false;
 
-        UserBo copyUserBo = PojoHelper.copy(userVo, UserBo.class);
-//        System.out.println(copyUserBo);
+        UserMenuBo copyUserMenuBo = PojoHelper.copy(userMenuVo, UserMenuBo.class);
+//        System.out.println(copyUserMenuBo);
 
 //        写法一
 //        List<UserMenu> userMenus = new ArrayList<>();
-//        for (Iterator<String> iterator = userVo.getMenuList().iterator(); iterator.hasNext(); ) {
+//        for (Iterator<String> iterator = userMenuVo.getMenuList().iterator(); iterator.hasNext(); ) {
 //            String menu = iterator.next();
 //            UserMenu userMenu = new UserMenu();
 //            userMenu.setMenuId(menu);
-//            userMenu.setUserId(userVo.getUserId());
+//            userMenu.setUserId(userMenuVo.getUserId());
 //            userMenus.add(userMenu);
 //        }
 
 
 //        写法二
-        if (copyUserBo != null) {
-            String userId = copyUserBo.getUserId();
+        if (copyUserMenuBo != null) {
+            String userId = copyUserMenuBo.getUserId();
 
             List<UserMenu> userMenusList = userMenuMapper.selectById(userId);
             for (UserMenu userMenu : userMenusList) {
@@ -73,7 +77,7 @@ public class UserService {
             }
 
 
-            List<UserMenu> userMenus = copyUserBo.getMenuList().stream().filter(StringUtils::hasText)
+            List<UserMenu> userMenus = copyUserMenuBo.getMenuList().stream().filter(StringUtils::hasText)
                     .distinct()
                     .map(menuId -> {
                         UserMenu userMenu = new UserMenu();
@@ -83,9 +87,10 @@ public class UserService {
                     }).collect(Collectors.toList());
 
             //System.out.println(userMenus);
-            userMenuMapper.batchInsert(userMenus);
-
+            int i  = userMenuMapper.batchInsert(userMenus);
+            isSuccess = i  > 0;
         }
+        return isSuccess;
 
 
     }

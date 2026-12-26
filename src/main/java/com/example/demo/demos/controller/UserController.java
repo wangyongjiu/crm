@@ -21,6 +21,7 @@ import com.example.demo.demos.common.AppResult;
 import com.example.demo.demos.common.AppResultBuilder;
 import com.example.demo.demos.entity.User;
 import com.example.demo.demos.service.UserService;
+import com.example.demo.demos.vo.UserMenuVo;
 import com.example.demo.demos.vo.UserVo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.util.ObjectUtils;
@@ -51,7 +52,7 @@ public class UserController {
     }
 
     @PostMapping("/addBindMiddle")
-    public void addBindMiddle(@RequestBody @Validated UserVo userVo) {
+    public AppResult addBindMiddle(@RequestBody @Validated UserMenuVo userMenuVo) {
 //        if (ObjectUtils.isEmpty(userVo)) {//ObjectUtils.isEmpty(userVo)  判断 userVo是空
 //            System.out.println("传参不能为空");
 //        }
@@ -61,7 +62,9 @@ public class UserController {
 //        if(Objects.isNull(userVo.getMenuList())){
 //            System.out.println("菜单列表不能为空");
 //        }
-       userService.batchMiddleInsert(userVo);
+
+        return AppResultBuilder.success(userService.batchMiddleInsert(userMenuVo));
+//       userService.batchMiddleInsert(userMenuVo);
     }
 
 }

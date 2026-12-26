@@ -25,14 +25,14 @@ public class LoginService {
         if(StringUtils.isEmpty(userVo.getPassword())){
             throw new NullPointerException("密码参数不能为空222");
         }
-        UserBo copy = PojoHelper.copy(userVo, UserBo.class);
+//        UserBo copy = PojoHelper.copy(userVo, UserBo.class);
 
         User user1 = new User();
-        user1.setUsername(copy.getUsername());
-        user1.setPassword(copy.getPassword());
+        user1.setUsername(userVo.getUsername());
+        user1.setPassword(userVo.getPassword());
 
         User user = userMapper.selectByUserName(user1);
-        System.out.println(user.toString());
+//        System.out.println(user);
         return user;
     }
 
