@@ -6,6 +6,7 @@ import lombok.Getter;
  * @author 王成伟
  * Created on 2021/7/15.
  */
+
 @Getter
 public enum ResultCode {
 
@@ -245,11 +246,11 @@ public enum ResultCode {
     LIFT_ASSET_BUSINESS_ERROR(200011, "商户名称在金蝶系统异常"),
     LIFT_ASSET_OUTBOUND_ERROR(200009, "推送金蝶资产批量变更异常"),
     LIFT_ASSET_BILL_NO_NULL(200010, "物料码不得为空"),
-    
-    
-    
+
+
+
     //小程序用户
-    
+
     DATA_IS_REPEAT(500001, "数据存在重复，请核实"),
     CLOCK_RANGE_ERROR(500002, "当前不在可打卡范围"),
 
