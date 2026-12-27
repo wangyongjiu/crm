@@ -20,7 +20,6 @@ public class LoginController {
     @Resource
     LoginService loginService;
 
-
     @PostMapping("/login")
     public AppResult login(@RequestBody @Validated UserVo userVo) {
 //        System.out.println(userVo);
