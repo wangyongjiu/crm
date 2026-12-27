@@ -1,16 +1,14 @@
 package com.example.demo.demos.service;
 
-import com.example.demo.demos.bo.UserBo;
-import com.example.demo.demos.bo.UserMenuBo;
+
 import com.example.demo.demos.entity.User;
 import com.example.demo.demos.entity.UserMenu;
 import com.example.demo.demos.mapper.UserMapper;
 import com.example.demo.demos.mapper.UserMenuMapper;
 import com.example.demo.demos.utils.PojoHelper;
-import com.example.demo.demos.vo.UserMenuVo;
-import com.example.demo.demos.vo.UserVo;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
+import com.example.demo.demos.bo.UserMenuVo;
 
 import javax.annotation.Resource;
 import java.util.List;
@@ -87,8 +85,8 @@ public class UserService {
                     }).collect(Collectors.toList());
 
             //System.out.println(userMenus);
-            int i  = userMenuMapper.batchInsert(userMenus);
-            isSuccess = i  > 0;
+            int i = userMenuMapper.batchInsert(userMenus);
+            isSuccess = i > 0;
         }
         return isSuccess;
 
